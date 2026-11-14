@@ -29,8 +29,8 @@ spec:
         name: hermes-secrets
 
     extraEnv:
-    # - name: TELEGRAM_HOME_CHANNEL       # chat id for cron / notification delivery
-    #   value: "000000000"                # DUMMY - your chat id
+    - name: TELEGRAM_HOME_CHANNEL       # chat id for cron / notification delivery
+      value: "8366251904"
     - name: TELEGRAM_ALLOWED_USERS      # comma-separated user ids allowed to talk
-      value: "8366251904"                # DUMMY - your Telegram user id
+      value: "8366251904"
         
