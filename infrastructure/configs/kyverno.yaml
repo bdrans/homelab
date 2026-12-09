@@ -1,19 +1,31 @@
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
 metadata:
   name: modern-certificates
 spec:
   failurePolicy: Fail
-  rules:
-  # Set private key details for algorithm and size
-  - name: set-privateKey-details
-    match:
-      any:
-      - resources:
-          kinds:
-          - Certificate
-    mutate:
-      patchStrategicMerge:
-        spec:
-          privateKey:
-            +(algorithm): ECDSA
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - cert-manager.io
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - certificates
+  matchConditions:
+  - name: private-key-algorithm-not-set
+    expression: "!has(object.spec.privateKey) || !has(object.spec.privateKey.algorithm)"
+  mutations:
+  - patchType: ApplyConfiguration
+    applyConfiguration:
+      expression: |
+        Object{
+          spec: Object.spec{
+            privateKey: Object.spec.privateKey{
+              algorithm: "ECDSA"
+            }
+          }
+        }
