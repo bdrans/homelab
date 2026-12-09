@@ -20,6 +20,7 @@ spec:
         provider: llmkube
         # Must match a model name exposed by the proxy (see /v1/models).
         default: hermes-3-8b
+        context_length: 131072
       terminal:
         backend: local
     env:
